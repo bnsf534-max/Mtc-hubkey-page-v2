@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MTC Hub · Key Verification + Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- MAIN VERIFICATION CARD -->
+  <div class="verify-card" id="verifyCard">
+    <div class="hub-title"><i class="fas fa-shield-halved"></i><h1>MTC HUB</h1></div>
+    <div class="sub-blue"><i class="fas fa-circle" style="font-size:8px;color:#1e82ff;"></i><span>(Blue). Mtc Hub</span><i class="fas fa-circle" style="font-size:8px;color:#1e82ff;"></i></div>
+    <div class="discord-line"><i class="fab fa-discord"></i><span class="amp">(&7)</span><span>Enter licence key or create a from discord</span></div>
+    <div class="access-label"><i class="fas fa-key"></i> ACCESS KEY</div>
+    <div class="key-input-wrapper"><input type="text" class="key-input" id="licenseKey" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false"></div>
+    <button class="verify-btn" id="verifyBtn"><i class="fas fa-check-circle"></i> Verify</button>
+    <div class="message-box" id="messageBox"></div>
+    <div class="credits"><div class="names"><i class="fas fa-code"></i> mtchub &nbsp;·&nbsp; M3tech &nbsp;·&nbsp; m3xplayz <i class="fas fa-code"></i></div><div class="copyright">© 2026-2027</div></div>
+  </div>
+
+  <!-- ADMIN PANEL BUTTON -->
+  <div class="admin-panel-btn" id="adminPanelBtn"><i class="fas fa-lock"></i> Admin Panel</div>
+
+  <!-- PIN MODAL -->
+  <div class="modal-overlay" id="pinModal">
+    <div class="pin-modal">
+      <h2><i class="fas fa-shield-halved"></i> Admin Access</h2>
+      <p>Enter the 6-digit PIN to continue</p>
+      <input type="password" class="pin-input" id="pinInput" maxlength="6" inputmode="numeric" placeholder="••••••" autocomplete="off">
+      <div class="pin-message" id="pinMessage"></div>
+      <div class="modal-actions">
+        <button class="modal-btn modal-btn-secondary" id="cancelPinBtn">Cancel</button>
+        <button class="modal-btn modal-btn-primary" id="submitPinBtn">Unlock <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div class="admin-dashboard" id="adminDashboard">
+    <div class="admin-header">
+      <h1><i class="fas fa-gauge-high"></i> Admin Dashboard</h1>
+      <button class="close-admin" id="closeAdminBtn"><i class="fas fa-xmark"></i> Exit Admin</button>
+    </div>
+    <div class="admin-content">
+      <!-- KEY MANAGEMENT -->
+      <div class="admin-card">
+        <h2><i class="fas fa-key"></i> License Keys</h2>
+        <ul class="key-list" id="adminKeyList"></ul>
+        <div class="add-key-form">
+          <div class="row">
+            <div class="field-group" style="flex:2;">
+              <label>Key</label>
+              <input type="text" id="newKeyInput" placeholder="MTC-2026-PRO" autocomplete="off">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field-group">
+              <label>Valid for (minutes, 0 = never)</label>
+              <input type="number" id="newKeyValidity" placeholder="60" min="0" step="1" value="60">
+            </div>
+            <div class="field-group">
+              <label>Uses (0 = unlimited)</label>
+              <input type="number" id="newKeyLimit" placeholder="1" min="0" step="1" value="1">
+            </div>
+          </div>
+          <button id="addKeyBtn" style="width:100%;justify-content:center;"><i class="fas fa-plus"></i> Create Key</button>
+        </div>
+        <div class="inline-msg" id="addKeyMsg"></div>
+        <p class="info-text" style="margin-top:12px;">Validity = minutes from creation. Uses = how many times the key can verify. 0 means unlimited.</p>
+      </div>
+
+      <!-- STATS -->
+      <div class="admin-card">
+        <h2><i class="fas fa-chart-simple"></i> Stats</h2>
+        <div class="stats-grid">
+          <div class="stat-item"><div class="stat-value" id="totalKeysCount">0</div><div class="stat-label">Total Keys</div></div>
+          <div class="stat-item"><div class="stat-value" id="activeKeysCount">0</div><div class="stat-label">Active</div></div>
+        </div>
+        <p class="info-text"><i class="fas fa-circle-info" style="color:#1e82ff;"></i> Keys with time validity and usage limits. Expired or exhausted keys are automatically rejected.</p>
+      </div>
+
+      <!-- REDIRECT SETTINGS -->
+      <div class="redirect-card">
+        <h2><i class="fas fa-arrow-up-right-from-square"></i> Redirect Settings</h2>
+        <div class="redirect-form">
+          <label for="redirectUrlInput">Redirect URL (after successful verification)</label>
+          <input type="url" id="redirectUrlInput" placeholder="https://example.com/welcome" autocomplete="off">
+          <button class="save-redirect-btn" id="saveRedirectBtn"><i class="fas fa-floppy-disk"></i> Save Redirect URL</button>
+        </div>
+        <div class="inline-msg" id="redirectMsg"></div>
+        <div class="redirect-status" id="redirectStatus"><i class="fas fa-info-circle"></i> No redirect URL set. Verified users will stay on this page.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REDIRECT COUNTDOWN OVERLAY -->
+  <div class="redirect-overlay" id="redirectOverlay">
+    <div class="redirect-box">
+      <div class="redirect-icon"><i class="fas fa-check-circle"></i></div>
+      <h2>Key Verified!</h2>
+      <p>You will be redirected shortly to:</p>
+      <div class="redirect-url" id="redirectUrlDisplay"></div>
+      <div class="countdown" id="countdownDisplay">5</div>
+      <button class="redirect-now-btn" id="redirectNowBtn"><i class="fas fa-arrow-right"></i> Redirect Now</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+  </html>
